@@ -4,7 +4,6 @@ import { useTasks } from '../stores/tasks'
 
 const { tasks, completedCount, pendingCount } = useTasks()
 
-// គណនាភាគរយនៃកិច្ចការដែលបានធ្វើរួច
 const completionRate = computed(() => {
   if (!tasks.value.length) return 0
   return Math.round((completedCount.value / tasks.value.length) * 100)
@@ -13,78 +12,76 @@ const completionRate = computed(() => {
 
 <template>
   <div class="dashboard-wrapper">
-    <!-- Hero Section -->
+    <!-- ផ្នែក Hero -->
     <section class="hero">
       <div class="hero-content">
-        <span class="eyebrow badge">YOUR PERSONAL STUDY SPACE</span>
-        <h1>Make today<br /><span class="gradient-text">count.</span></h1>
-        <p class="hero-copy">Organize your study life, stay consistent, and achieve your goals one task at a time.</p>
+        <span class="eyebrow badge">កន្លែងសិក្សាផ្ទាល់ខ្លួនរបស់អ្នក</span>
+        <h1>ធ្វើឱ្យថ្ងៃនេះ<span class="gradient-text">មានតម្លៃ</span></h1>
+        <p class="hero-copy">
+          រៀបចំជីវិតសិក្សារបស់អ្នកឱ្យមានរបៀប រក្សាភាពទៀងទាត់ និងសម្រេចគោលដៅម្តងមួយជំហានៗ។
+        </p>
         <div class="hero-actions">
           <RouterLink class="button button-primary" to="/tasks">
-            Manage my tasks <span class="arrow">→</span>
+            គ្រប់គ្រងកិច្ចការរបស់ខ្ញុំ <span class="arrow">→</span>
           </RouterLink>
         </div>
       </div>
 
-     <div class="hero-visual" aria-hidden="true">
-  <!-- ផ្ទាំងស្រមោលខាងក្រោយ -->
-  <div class="visual-backdrop"></div>
+      <!-- Hero Visual Card ថ្មី -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-backdrop"></div>
 
-  <!-- កាត UI សំខាន់បែប Glassmorphism -->
-  <div class="focus-widget">
-    <div class="widget-top">
-      <div class="ring-wrapper">
-        <svg class="progress-ring" viewBox="0 0 64 64">
-          <circle class="ring-bg" cx="32" cy="32" r="26" />
-          <circle
-            class="ring-fill"
-            cx="32"
-            cy="32"
-            r="26"
-            :stroke-dasharray="163.36"
-            :stroke-dashoffset="163.36 - (163.36 * completionRate) / 100"
-          />
-        </svg>
-        <span class="ring-text">{{ completionRate }}%</span>
-      </div>
+        <div class="focus-widget">
+          <div class="widget-top">
+            <div class="ring-wrapper">
+              <svg class="progress-ring" viewBox="0 0 64 64">
+                <circle class="ring-bg" cx="32" cy="32" r="26" />
+                <circle
+                  class="ring-fill"
+                  cx="32"
+                  cy="32"
+                  r="26"
+                  :stroke-dasharray="163.36"
+                  :stroke-dashoffset="163.36 - (163.36 * completionRate) / 100"
+                />
+              </svg>
+              <span class="ring-text">{{ completionRate }}%</span>
+            </div>
 
-      <div class="widget-heading">
-        <span class="status-pill">● Daily Goal</span>
-        <h3>Stay focused</h3>
-        <p>{{ pendingCount }} task{{ pendingCount === 1 ? '' : 's' }} left today</p>
-      </div>
-    </div>
+            <div class="widget-heading">
+              <span class="status-pill">● គោលដៅប្រចាំថ្ងៃ</span>
+              <h3>រក្សាការផ្តោតអារម្មណ៍</h3>
+              <p>នៅសល់ {{ pendingCount }} កិច្ចការទៀតសម្រាប់ថ្ងៃនេះ</p>
+            </div>
+          </div>
 
-    <!-- បង្ហាញ Task បន្ទាប់ជាក់ស្តែង ឬសារលើកទឹកចិត្ត -->
-    <div class="widget-preview">
-      <div class="preview-item done">
-        <span class="mini-check">✓</span>
-        <span>Plan today's study session</span>
+          <div class="widget-preview">
+            <div class="preview-item done">
+              <span class="mini-check">✓</span>
+              <span>រៀបចំផែនការសិក្សាថ្ងៃនេះ</span>
+            </div>
+            <div class="preview-item active">
+              <span class="mini-dot"></span>
+              <span>{{ tasks.find(t => !t.completed)?.title || 'អ្នកបានបញ្ចប់កិច្ចការទាំងអស់ហើយ!' }}</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="preview-item active">
-        <span class="mini-dot"></span>
-        <span>{{ tasks.find(t => !t.completed)?.title || 'All caught up for today!' }}</span>
-      </div>
-    </div>
-  </div>
-</div>
-
     </section>
 
-    <!-- Progress / Stats Section -->
+    <!-- ផ្នែកវឌ្ឍនភាព -->
     <section class="section-block">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">AT A GLANCE</p>
-          <h2>Your progress</h2>
+          <p class="eyebrow">ទិដ្ឋភាពសង្ខេប</p>
+          <h2>វឌ្ឍនភាពរបស់អ្នក</h2>
         </div>
-        <RouterLink class="text-link" to="/tasks">View all tasks <span>→</span></RouterLink>
+        <RouterLink class="text-link" to="/tasks">មើលកិច្ចការទាំងអស់ <span>→</span></RouterLink>
       </div>
 
-      <!-- Progress Bar -->
       <div class="progress-overview">
         <div class="progress-header">
-          <span>Overall Completion</span>
+          <span>អត្រាបញ្ចប់កិច្ចការសរុប</span>
           <strong>{{ completionRate }}%</strong>
         </div>
         <div class="progress-track">
@@ -96,7 +93,7 @@ const completionRate = computed(() => {
         <article class="stat-card">
           <div class="stat-icon purple">▤</div>
           <div class="stat-info">
-            <p>Total tasks</p>
+            <p>កិច្ចការសរុប</p>
             <strong>{{ tasks.length }}</strong>
           </div>
         </article>
@@ -104,7 +101,7 @@ const completionRate = computed(() => {
         <article class="stat-card">
           <div class="stat-icon orange">◷</div>
           <div class="stat-info">
-            <p>Pending</p>
+            <p>កំពុងរង់ចាំ</p>
             <strong>{{ pendingCount }}</strong>
           </div>
         </article>
@@ -112,19 +109,19 @@ const completionRate = computed(() => {
         <article class="stat-card">
           <div class="stat-icon green">✓</div>
           <div class="stat-info">
-            <p>Completed</p>
+            <p>បានបញ្ចប់</p>
             <strong>{{ completedCount }}</strong>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Recent Activity Section -->
+    <!-- ផ្នែកសកម្មភាពថ្មីៗ -->
     <section class="section-block">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">RECENT ACTIVITY</p>
-          <h2>Recent tasks</h2>
+          <p class="eyebrow">សកម្មភាពថ្មីៗ</p>
+          <h2>កិច្ចការចុងក្រោយ</h2>
         </div>
       </div>
 
@@ -143,15 +140,14 @@ const completionRate = computed(() => {
               {{ task.title }}
             </span>
           </div>
-          <span class="category-pill">{{ task.category }}</span>
+          <span class="category-pill" :data-category="task.category">{{ task.category }}</span>
         </div>
 
-        <!-- Empty State -->
         <div v-if="!tasks.length" class="empty-state">
           <div class="empty-icon">📝</div>
-          <h3>No tasks yet</h3>
-          <p>Your study space is clean. Add your first task to get started!</p>
-          <RouterLink class="button button-secondary" to="/tasks">+ Create a task</RouterLink>
+          <h3>មិនទាន់មានកិច្ចការនៅឡើយទេ</h3>
+          <p>ចាប់ផ្តើមបន្ថែមកិច្ចការដំបូងរបស់អ្នក ដើម្បីរៀបចំផែនការសិក្សា!</p>
+          <RouterLink class="button button-secondary" to="/tasks">+ បង្កើតកិច្ចការថ្មី</RouterLink>
         </div>
       </div>
     </section>
@@ -159,7 +155,6 @@ const completionRate = computed(() => {
 </template>
 
 <style scoped>
-/* Variables & Base */
 .dashboard-wrapper {
   --primary: #6366f1;
   --primary-hover: #4f46e5;
@@ -170,37 +165,32 @@ const completionRate = computed(() => {
   --border-color: #e2e8f0;
   --radius-lg: 20px;
   --radius-md: 14px;
-  
+
   max-width: 960px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
   color: var(--text-main);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Typography */
 .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--primary);
-  margin-bottom: 0.4rem;
-  text-transform: uppercase;
+  margin: 0 0 0.35rem;
 }
 
 .eyebrow.badge {
   display: inline-block;
   background: #eef2ff;
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 999px;
   margin-bottom: 1rem;
 }
 
 h1 {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.25;
   margin: 0 0 1rem;
 }
 
@@ -211,47 +201,43 @@ h1 {
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   margin: 0;
 }
 
 /* Hero Section */
 .hero {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
   gap: 2rem;
   background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%);
   border: 1px solid #e0e7ff;
   border-radius: 24px;
-  padding: 2.75rem;
+  padding: 2.5rem;
   margin-bottom: 2.5rem;
-  position: relative;
-  overflow: hidden;
   box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.08);
 }
 
 .hero-copy {
   color: var(--text-muted);
-  font-size: 1.05rem;
-  line-height: 1.6;
-  max-width: 420px;
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 440px;
   margin-bottom: 1.75rem;
 }
 
-/* Buttons */
 .button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.5rem;
+  padding: 0.8rem 1.4rem;
   border-radius: 12px;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s ease;
 }
 
 .button-primary {
@@ -284,8 +270,7 @@ h2 {
   background: #e2e8f0;
 }
 
-/* Hero Artwork */
-/* Hero Visual (ជំនួស .hero-art ចាស់) */
+/* Hero Visual Card */
 .hero-visual {
   position: relative;
   display: flex;
@@ -311,16 +296,14 @@ h2 {
 .focus-widget {
   position: relative;
   width: 100%;
-  max-width: 340px;
+  max-width: 350px;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px);
   border: 1px solid #e0e7ff;
   border-radius: 22px;
   padding: 1.35rem;
-  box-shadow:
-    0 20px 35px -12px rgba(79, 70, 229, 0.14),
-    0 4px 12px rgba(15, 23, 42, 0.04);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 20px 35px -12px rgba(79, 70, 229, 0.14), 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.35s ease;
 }
 
 .hero:hover .focus-widget {
@@ -335,7 +318,6 @@ h2 {
   border-bottom: 1px solid #f1f5f9;
 }
 
-/* Circular Progress Ring */
 .ring-wrapper {
   position: relative;
   width: 64px;
@@ -368,7 +350,7 @@ h2 {
 .ring-text {
   position: absolute;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #4f46e5;
 }
 
@@ -378,29 +360,28 @@ h2 {
 
 .status-pill {
   display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 600;
   color: #10b981;
   background: #ecfdf5;
-  padding: 0.15rem 0.55rem;
+  padding: 0.15rem 0.6rem;
   border-radius: 999px;
   margin-bottom: 0.3rem;
 }
 
 .widget-heading h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #0f172a;
 }
 
 .widget-heading p {
   margin: 0.15rem 0 0;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #64748b;
 }
 
-/* Mini Preview List */
 .widget-preview {
   display: flex;
   flex-direction: column;
@@ -457,81 +438,6 @@ h2 {
   background: #6366f1;
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
   flex-shrink: 0;
-}
-
-
-.art-glow {
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, transparent 70%);
-  border-radius: 50%;
-}
-
-.art-circle {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border: 2px dashed #c7d2fe;
-  animation: spinSlow 25s linear infinite;
-}
-
-.art-card {
-  position: absolute;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-  border-radius: 16px;
-}
-
-.main-card {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 1rem 1.25rem;
-  animation: float 4s ease-in-out infinite;
-}
-
-.main-card b {
-  display: block;
-  font-size: 0.95rem;
-  color: var(--text-main);
-}
-
-.main-card small {
-  color: var(--text-muted);
-  font-size: 0.8rem;
-}
-
-.art-check {
-  width: 36px;
-  height: 36px;
-  background: #10b981;
-  color: white;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-
-.floating-badge {
-  bottom: 18px;
-  right: 12px;
-  padding: 0.5rem 0.9rem;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  animation: float 4s ease-in-out infinite reverse;
-}
-
-.art-star {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  font-size: 1.5rem;
-  color: #f59e0b;
 }
 
 /* Sections */
@@ -640,8 +546,8 @@ h2 {
 }
 
 .stat-info strong {
-  font-size: 1.65rem;
-  font-weight: 800;
+  font-size: 1.6rem;
+  font-weight: 700;
   color: var(--text-main);
 }
 
@@ -688,7 +594,6 @@ h2 {
   font-size: 0.75rem;
   font-weight: bold;
   color: white;
-  transition: all 0.2s ease;
 }
 
 .task-status.done {
@@ -707,15 +612,19 @@ h2 {
 }
 
 .category-pill {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  padding: 0.3rem 0.75rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   background: #f1f5f9;
   color: #475569;
 }
 
-/* Empty State */
+.category-pill[data-category="ការសិក្សា"]     { background: #eef2ff; color: #4f46e5; }
+.category-pill[data-category="កិច្ចការសាលា"] { background: #fff7ed; color: #ea580c; }
+.category-pill[data-category="ការអាន"]       { background: #ecfdf5; color: #059669; }
+.category-pill[data-category="ផ្ទាល់ខ្លួន"]   { background: #fdf2f8; color: #db2777; }
+
 .empty-state {
   text-align: center;
   padding: 3rem 1.5rem;
@@ -740,29 +649,14 @@ h2 {
   font-size: 0.9rem;
 }
 
-/* Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Responsive */
 @media (max-width: 768px) {
   .hero {
     grid-template-columns: 1fr;
-    padding: 2rem;
+    padding: 2rem 1.5rem;
     text-align: center;
   }
   .hero-copy {
     margin-inline: auto;
-  }
-  .hero-art {
-    height: 180px;
   }
   .stats-grid {
     grid-template-columns: 1fr;

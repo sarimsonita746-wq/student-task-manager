@@ -5,22 +5,21 @@ import { useTasks } from '../stores/tasks'
 const { tasks, addTask, toggleTask, deleteTask, updateTask } = useTasks()
 
 const title = ref('')
-const category = ref('Study')
+const category = ref('ការសិក្សា')
 const dueDate = ref('')
-const filter = ref('All')
+const filter = ref('ទាំងអស់')
 const editingId = ref(null)
 const editingTitle = ref('')
 
-// គណនាចំនួន Task សម្រាប់បង្ហាញលើ Filter Tabs
 const counts = computed(() => ({
-  All: tasks.value.length,
-  Pending: tasks.value.filter(t => !t.completed).length,
-  Completed: tasks.value.filter(t => t.completed).length
+  'ទាំងអស់': tasks.value.length,
+  'កំពុងរង់ចាំ': tasks.value.filter(t => !t.completed).length,
+  'បានបញ្ចប់': tasks.value.filter(t => t.completed).length
 }))
 
 const filteredTasks = computed(() => {
-  if (filter.value === 'Pending') return tasks.value.filter(task => !task.completed)
-  if (filter.value === 'Completed') return tasks.value.filter(task => task.completed)
+  if (filter.value === 'កំពុងរង់ចាំ') return tasks.value.filter(task => !task.completed)
+  if (filter.value === 'បានបញ្ចប់') return tasks.value.filter(task => task.completed)
   return tasks.value
 })
 
@@ -28,7 +27,7 @@ function submitTask() {
   if (!title.value.trim()) return
   addTask({ title: title.value.trim(), category: category.value, dueDate: dueDate.value })
   title.value = ''
-  category.value = 'Study'
+  category.value = 'ការសិក្សា'
   dueDate.value = ''
 }
 
@@ -47,65 +46,65 @@ function saveEdit(id) {
 
 <template>
   <div class="tasks-wrapper">
-    <!-- Page Header -->
+    <!-- ក្បាលទំព័រ -->
     <section class="page-intro">
-      <span class="eyebrow badge">STAY ORGANIZED</span>
-      <h1>My tasks<span class="gradient-dot">.</span></h1>
-      <p class="subtitle">Write it down, make a plan, and get it done one step at a time.</p>
+      <span class="eyebrow badge">រៀបចំឱ្យមានរបៀប</span>
+      <h1>កិច្ចការរបស់ខ្ញុំ<span class="gradient-dot"></span></h1>
+      <p class="subtitle">កត់ត្រាទុក រៀបចំផែនការ និងធ្វើវាឱ្យសម្រេចម្តងមួយជំហានៗ។</p>
     </section>
 
-    <!-- Add New Task Card -->
+    <!-- ប្រអប់បន្ថែមកិច្ចការថ្មី -->
     <section class="panel add-panel">
       <div class="panel-header">
-        <h2>Create a new task</h2>
+        <h2>បង្កើតកិច្ចការថ្មី</h2>
       </div>
       <form class="task-form" @submit.prevent="submitTask">
         <label class="field field-wide">
-          <span>Task name</span>
+          <span>ឈ្មោះកិច្ចការ</span>
           <input
             v-model="title"
             type="text"
-            placeholder="e.g. Study Vue Router & Pinia..."
+            placeholder="ឧ. រៀនអំពី Vue Router និង Pinia..."
             required
           />
         </label>
 
         <label class="field">
-          <span>Category</span>
+          <span>ប្រភេទ</span>
           <select v-model="category">
-            <option value="Study">📚 Study</option>
-            <option value="Assignment">📝 Assignment</option>
-            <option value="Reading">📖 Reading</option>
-            <option value="Personal">Personal</option>
+            <option value="ការសិក្សា">📚 ការសិក្សា</option>
+            <option value="កិច្ចការសាលា">📝 កិច្ចការសាលា</option>
+            <option value="ការអាន">📖 ការអាន</option>
+            <option value="ផ្ទាល់ខ្លួន"> ផ្ទាល់ខ្លួន</option>
           </select>
         </label>
 
         <label class="field">
-          <span>Due date</span>
+          <span>ថ្ងៃកំណត់</span>
           <input v-model="dueDate" type="date" />
         </label>
 
         <button class="button button-primary add-button" type="submit">
-          <span>+</span> Add task
+          <span>+</span> បន្ថែមកិច្ចការ
         </button>
       </form>
     </section>
 
-    <!-- Task List Section -->
+    <!-- បញ្ជីកិច្ចការ -->
     <section class="section-block tasks-section">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">YOUR TO-DO LIST</p>
+          <p class="eyebrow">បញ្ជីការងារត្រូវធ្វើ</p>
           <h2>
-            All tasks
+            កិច្ចការទាំងអស់
             <span class="count-badge">{{ tasks.length }}</span>
           </h2>
         </div>
 
-        <!-- Segmented Filter Tabs -->
+        <!-- ផ្ទាំងតម្រង (Filter Tabs) -->
         <div class="filter-tabs" role="tablist">
           <button
-            v-for="item in ['All', 'Pending', 'Completed']"
+            v-for="item in ['ទាំងអស់', 'កំពុងរង់ចាំ', 'បានបញ្ចប់']"
             :key="item"
             type="button"
             class="tab-btn"
@@ -125,18 +124,16 @@ function saveEdit(id) {
           class="task-row"
           :class="{ 'is-completed': task.completed, 'is-editing': editingId === task.id }"
         >
-          <!-- Checkbox Button -->
           <button
             type="button"
             class="task-status"
             :class="{ done: task.completed }"
             @click="toggleTask(task.id)"
-            :aria-label="task.completed ? 'Mark pending' : 'Mark complete'"
+            :aria-label="task.completed ? 'ដាក់ថាមិនទាន់រួច' : 'ដាក់ថាបានបញ្ចប់'"
           >
             <span v-if="task.completed">✓</span>
           </button>
 
-          <!-- Task Content / Inline Edit -->
           <div class="task-main">
             <input
               v-if="editingId === task.id"
@@ -155,20 +152,19 @@ function saveEdit(id) {
                 {{ task.category }}
               </span>
               <span v-if="task.dueDate" class="due-date">
-                📅 Due {{ task.dueDate }}
+                📅 កំណត់ថ្ងៃទី {{ task.dueDate }}
               </span>
             </div>
           </div>
 
-          <!-- Action Buttons -->
           <div class="task-actions">
             <button
               type="button"
               class="icon-button"
               :class="{ 'save-btn': editingId === task.id }"
               @click="editingId === task.id ? saveEdit(task.id) : startEdit(task)"
-              :title="editingId === task.id ? 'Save changes' : 'Edit task'"
-              :aria-label="editingId === task.id ? 'Save task' : 'Edit task'"
+              :title="editingId === task.id ? 'រក្សាទុក' : 'កែប្រែ'"
+              :aria-label="editingId === task.id ? 'រក្សាទុកកិច្ចការ' : 'កែប្រែកិច្ចការ'"
             >
               {{ editingId === task.id ? '✓' : '✎' }}
             </button>
@@ -176,23 +172,22 @@ function saveEdit(id) {
               type="button"
               class="icon-button delete-button"
               @click="deleteTask(task.id)"
-              title="Delete task"
-              aria-label="Delete task"
+              title="លុបកិច្ចការ"
+              aria-label="លុបកិច្ចការ"
             >
               ×
             </button>
           </div>
         </div>
 
-        <!-- Empty State -->
         <div v-if="!filteredTasks.length" class="empty-state">
           <div class="empty-icon">🌿</div>
-          <h3>Nothing here yet</h3>
+          <h3>មិនមានកិច្ចការនៅទីនេះទេ</h3>
           <p>
             {{
-              filter === 'All'
-                ? 'Enjoy the clear space! Add a task above to get started.'
-                : `No ${filter.toLowerCase()} tasks found right now.`
+              filter === 'ទាំងអស់'
+                ? 'ទំព័រទំនេរស្អាត! សូមបន្ថែមកិច្ចការថ្មីខាងលើដើម្បីចាប់ផ្តើម។'
+                : `មិនមានកិច្ចការក្នុងផ្នែក «${filter}» នៅពេលនេះទេ។`
             }}
           </p>
         </div>
@@ -202,7 +197,6 @@ function saveEdit(id) {
 </template>
 
 <style scoped>
-/* Variables & Layout */
 .tasks-wrapper {
   --primary: #6366f1;
   --primary-hover: #4f46e5;
@@ -218,35 +212,31 @@ function saveEdit(id) {
   margin: 0 auto;
   padding: 2rem 1.5rem;
   color: var(--text-main);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Page Intro */
 .page-intro {
   margin-bottom: 2rem;
 }
 
 .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--primary);
-  text-transform: uppercase;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.35rem;
 }
 
 .eyebrow.badge {
   display: inline-block;
   background: #eef2ff;
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 999px;
   margin-bottom: 0.75rem;
 }
 
 h1 {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.25;
   margin: 0 0 0.5rem;
 }
 
@@ -258,11 +248,10 @@ h1 {
 
 .subtitle {
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 1rem;
   margin: 0;
 }
 
-/* Add Task Panel */
 .add-panel {
   background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
   border: 1px solid var(--border-color);
@@ -300,7 +289,7 @@ h1 {
   padding: 0 0.9rem;
   border: 1.5px solid var(--border-color);
   border-radius: var(--radius-md);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--text-main);
   background: #ffffff;
   transition: all 0.2s ease;
@@ -321,8 +310,9 @@ h1 {
   border-radius: var(--radius-md);
   background: var(--primary);
   color: #ffffff;
+  font-family: inherit;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -338,7 +328,6 @@ h1 {
   box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
 }
 
-/* Section Heading & Filter Tabs */
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -349,7 +338,7 @@ h1 {
 }
 
 .section-heading h2 {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   font-weight: 700;
   margin: 0;
   display: flex;
@@ -377,8 +366,9 @@ h1 {
 .tab-btn {
   border: none;
   background: transparent;
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.85rem;
   border-radius: 9px;
+  font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -412,7 +402,6 @@ h1 {
   color: var(--primary);
 }
 
-/* Task List & Rows */
 .task-list {
   display: flex;
   flex-direction: column;
@@ -446,7 +435,6 @@ h1 {
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
 }
 
-/* Custom Checkbox */
 .task-status {
   flex-shrink: 0;
   width: 24px;
@@ -472,7 +460,6 @@ h1 {
   border-color: #10b981;
 }
 
-/* Task Info */
 .task-main {
   flex: 1;
   min-width: 0;
@@ -482,7 +469,7 @@ h1 {
 }
 
 .task-title {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: var(--text-main);
   word-break: break-word;
@@ -512,42 +499,25 @@ h1 {
   gap: 0.6rem;
 }
 
-/* Category Color Pills */
 .category-pill {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  padding: 0.2rem 0.65rem;
+  padding: 0.2rem 0.7rem;
   border-radius: 999px;
   background: #f1f5f9;
   color: #475569;
 }
 
-.category-pill[data-category="Study"] {
-  background: #eef2ff;
-  color: #4f46e5;
-}
-
-.category-pill[data-category="Assignment"] {
-  background: #fff7ed;
-  color: #ea580c;
-}
-
-.category-pill[data-category="Reading"] {
-  background: #ecfdf5;
-  color: #059669;
-}
-
-.category-pill[data-category="Personal"] {
-  background: #fdf2f8;
-  color: #db2777;
-}
+.category-pill[data-category="ការសិក្សា"]     { background: #eef2ff; color: #4f46e5; }
+.category-pill[data-category="កិច្ចការសាលា"] { background: #fff7ed; color: #ea580c; }
+.category-pill[data-category="ការអាន"]       { background: #ecfdf5; color: #059669; }
+.category-pill[data-category="ផ្ទាល់ខ្លួន"]   { background: #fdf2f8; color: #db2777; }
 
 .due-date {
   font-size: 0.8rem;
   color: var(--text-muted);
 }
 
-/* Action Buttons */
 .task-actions {
   display: flex;
   align-items: center;
@@ -586,7 +556,6 @@ h1 {
   border-color: #fecaca;
 }
 
-/* Empty State */
 .empty-state {
   text-align: center;
   padding: 3rem 1.5rem;
@@ -611,7 +580,6 @@ h1 {
   font-size: 0.9rem;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .task-form {
     grid-template-columns: 1fr;

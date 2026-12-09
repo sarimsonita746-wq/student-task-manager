@@ -3,9 +3,9 @@ import { computed, ref, watch } from 'vue'
 const STORAGE_KEY = 'studyflow-tasks'
 
 const starterTasks = [
-  { id: '1', title: 'Review JavaScript functions', category: 'Study', dueDate: '', completed: false },
-  { id: '2', title: 'Finish Vue assignment', category: 'Assignment', dueDate: '', completed: false },
-  { id: '3', title: 'Read chapter 2 notes', category: 'Reading', dueDate: '', completed: true }
+  { id: '1', title: 'រំលឹកមេរៀនអនុគមន៍ JavaScript', category: 'ការសិក្សា', dueDate: '', completed: false },
+  { id: '2', title: 'ធ្វើកិច្ចការសាលា Vue ឱ្យរួចរាល់', category: 'កិច្ចការសាលា', dueDate: '', completed: false },
+  { id: '3', title: 'អានសៀវភៅកំណត់ត្រាជំពូកទី ២', category: 'ការអាន', dueDate: '', completed: true }
 ]
 
 function loadTasks() {
@@ -28,7 +28,7 @@ watch(
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
     } catch (error) {
-      console.error('Failed to save tasks to localStorage:', error)
+      console.error('មិនអាចរក្សាទុកទិន្នន័យបានទេ៖', error)
     }
   },
   { deep: true }
@@ -38,7 +38,7 @@ export function useTasks() {
   const completedCount = computed(() => tasks.value.filter((task) => task.completed).length)
   const pendingCount = computed(() => tasks.value.length - completedCount.value)
 
-  function addTask({ title, category = 'Study', dueDate = '' }) {
+  function addTask({ title, category = 'ការសិក្សា', dueDate = '' }) {
     const cleanTitle = title?.trim()
     if (!cleanTitle) return
 
@@ -78,12 +78,10 @@ export function useTasks() {
     Object.assign(task, updates)
   }
 
-  // លុប Task ដែលបានបញ្ចប់ទាំងអស់
   function clearCompleted() {
     tasks.value = tasks.value.filter((task) => !task.completed)
   }
 
-  // កំណត់ទិន្នន័យគំរូឡើងវិញ
   function resetStarterTasks() {
     tasks.value = starterTasks.map((task) => ({ ...task }))
   }

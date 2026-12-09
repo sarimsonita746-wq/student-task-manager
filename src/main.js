@@ -3,6 +3,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
 import Dashboard from './views/Dashboard.vue'
 import Tasks from './views/Tasks.vue'
+import Focus from './views/Focus.vue'
+import Stats from './views/Stats.vue'
 import About from './views/About.vue'
 import './assets/style.css'
 
@@ -11,21 +13,32 @@ const routes = [
     path: '/',
     name: 'Dashboard',
     component: Dashboard,
-    meta: { title: 'Dashboard · StudyFlow' }
+    meta: { title: 'ផ្ទាំងគ្រប់គ្រង · StudyFlow' }
   },
   {
     path: '/tasks',
     name: 'Tasks',
     component: Tasks,
-    meta: { title: 'My Tasks · StudyFlow' }
+    meta: { title: 'កិច្ចការរបស់ខ្ញុំ · StudyFlow' }
+  },
+  {
+    path: '/focus',
+    name: 'Focus',
+    component: Focus,
+    meta: { title: 'ម៉ោងផ្តោតអារម្មណ៍ · StudyFlow' }
+  },
+  {
+    path: '/stats',
+    name: 'Stats',
+    component: Stats,
+    meta: { title: 'ស្ថិតិការសិក្សា · StudyFlow' }
   },
   {
     path: '/about',
     name: 'About',
     component: About,
-    meta: { title: 'About · StudyFlow' }
+    meta: { title: 'អំពីកម្មវិធី · StudyFlow' }
   },
-  // បញ្ជូនទៅ Dashboard វិញដោយស្វ័យប្រវត្តិ បើវាយ URL ខុស
   {
     path: '/:pathMatch(.*)*',
     redirect: '/'
@@ -35,14 +48,12 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  // រំកិលទៅកំពូលទំព័រដោយរលូនរាល់ពេលប្តូរ Route
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
     return { top: 0, behavior: 'smooth' }
   }
 })
 
-// ប្តូរចំណងជើងលើ Browser Tab តាមទំព័រនីមួយៗ
 router.afterEach((to) => {
   document.title = to.meta.title || 'StudyFlow'
 })

@@ -1,40 +1,40 @@
 <template>
   <div class="about-wrapper">
-    <!-- Hero / Page Intro -->
+    <!-- ក្បាលទំព័រ -->
     <section class="page-intro">
-      <span class="eyebrow badge">A LITTLE ABOUT US</span>
-      <h1>Study smarter,<br /><span class="gradient-text">not harder.</span></h1>
+      <span class="eyebrow badge">អំពីពួកយើង</span>
+      <h1>រៀនដោយឆ្លាតវៃ<span class="gradient-text">មិនមែនរៀនទាំងលំបាក</span></h1>
       <p class="subtitle">
-        A calm, distraction-free space designed to help students stay organized, build habits, and make steady progress.
+        កន្លែងដ៏ស្ងប់ស្ងាត់ និងគ្មានការរំខាន ដែលបង្កើតឡើងដើម្បីជួយសិស្សានុសិស្សរៀបចំផែនការ កសាងទម្លាប់ល្អ និងសម្រេចវឌ្ឍនភាពជាប្រចាំ។
       </p>
     </section>
 
-    <!-- Core Values Grid -->
+    <!-- គោលបំណង និងលក្ខណៈពិសេស -->
     <section class="about-grid">
       <article class="panel about-card">
-        <div class="icon-box purple">🎯</div>
-        <h2>Our purpose</h2>
+      
+        <h2>គោលបំណងរបស់យើង</h2>
         <p>
-          StudyFlow helps students keep track of assignments, study plans, and everyday goals in one simple, clutter-free place.
+          StudyFlow ជួយសិស្សានុសិស្សក្នុងការតាមដានកិច្ចការសាលា ផែនការសិក្សា និងគោលដៅប្រចាំថ្ងៃនៅក្នុងកន្លែងតែមួយយ៉ាងងាយស្រួល។
         </p>
       </article>
 
       <article class="panel about-card">
-        <div class="icon-box amber"></div>
-        <h2>Keep it simple</h2>
+     
+        <h2>ភាពសាមញ្ញ និងរហ័ស</h2>
         <p>
-          Create tasks in seconds, organize by category, set clear due dates, and check them off as you build momentum.
+          បង្កើតកិច្ចការក្នុងរយៈពេលប៉ុន្មានវិនាទី បែងចែកតាមប្រភេទ កំណត់កាលបរិច្ឆេទច្បាស់លាស់ និងធីកបញ្ចប់នៅពេលអ្នកធ្វើរួច។
         </p>
       </article>
     </section>
 
-    <!-- Technologies Used -->
+    <!-- បច្ចេកវិទ្យាដែលបានប្រើ -->
     <section class="panel tech-panel">
       <div class="tech-header">
         <div>
-          <p class="eyebrow">UNDER THE HOOD</p>
-          <h2>Technologies used</h2>
-          <p class="tech-desc">Built with lightweight, modern web tools for instant speed and offline reliability.</p>
+          <p class="eyebrow">បច្ចេកវិទ្យាខាងក្រោយ</p>
+          <h2>បច្ចេកវិទ្យាដែលបានប្រើប្រាស់</h2>
+          <p class="tech-desc">អភិវឌ្ឍឡើងដោយឧបករណ៍គេហទំព័រទំនើប និងស្រាល ដើម្បីឱ្យដំណើរការលឿន និងរក្សាទិន្នន័យក្នុងម៉ាស៊ីនផ្ទាល់។</p>
         </div>
       </div>
 
@@ -53,7 +53,7 @@
         </div>
         <div class="tech-pill">
           <span class="dot css"></span>
-          <span>Modern CSS</span>
+          <span>CSS ទំនើប</span>
         </div>
         <div class="tech-pill">
           <span class="dot storage"></span>
@@ -62,21 +62,20 @@
       </div>
     </section>
 
-    <!-- Call to Action Footer -->
+    <!-- ផ្ទាំងជំរុញការចាប់ផ្តើម -->
     <section class="cta-banner">
       <div class="cta-content">
-        <h3>Ready to organize your study flow?</h3>
-        <p>Jump into your workspace and add your first task today.</p>
+        <h3>ត្រៀមខ្លួនរៀបចំការសិក្សារបស់អ្នកហើយឬនៅ?</h3>
+        <p>ចូលទៅកាន់កន្លែងការងាររបស់អ្នក ហើយបន្ថែមកិច្ចការដំបូងនៅថ្ងៃនេះ។</p>
       </div>
       <RouterLink class="button button-primary" to="/tasks">
-        Get started <span>→</span>
+        ចាប់ផ្តើមឥឡូវនេះ <span>→</span>
       </RouterLink>
     </section>
   </div>
 </template>
 
 <style scoped>
-/* Variables & Base */
 .about-wrapper {
   --primary: #6366f1;
   --primary-hover: #4f46e5;
@@ -91,32 +90,27 @@
   margin: 0 auto;
   padding: 2rem 1.5rem;
   color: var(--text-main);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Typography */
 .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--primary);
-  text-transform: uppercase;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.35rem;
 }
 
 .eyebrow.badge {
   display: inline-block;
   background: #eef2ff;
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 999px;
   margin-bottom: 1rem;
 }
 
 h1 {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.25;
   margin: 0 0 1rem;
 }
 
@@ -128,18 +122,16 @@ h1 {
 
 .subtitle {
   color: var(--text-muted);
-  font-size: 1.1rem;
-  line-height: 1.6;
-  max-width: 580px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  max-width: 600px;
   margin: 0;
 }
 
-/* Page Intro */
 .page-intro {
   margin-bottom: 2.5rem;
 }
 
-/* About Grid */
 .about-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -181,20 +173,18 @@ h1 {
 
 .about-card h2,
 .tech-panel h2 {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   margin: 0 0 0.65rem;
 }
 
 .about-card p {
   color: var(--text-muted);
-  line-height: 1.65;
+  line-height: 1.75;
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
-/* Tech Panel */
 .tech-panel {
   background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
   margin-bottom: 1.5rem;
@@ -245,7 +235,6 @@ h1 {
 .dot.css     { background: #8b5cf6; }
 .dot.storage { background: #ec4899; }
 
-/* CTA Banner */
 .cta-banner {
   display: flex;
   align-items: center;
@@ -258,7 +247,7 @@ h1 {
 }
 
 .cta-content h3 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   margin: 0 0 0.25rem;
   color: var(--text-main);
@@ -266,7 +255,7 @@ h1 {
 
 .cta-content p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
@@ -274,7 +263,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.5rem;
+  padding: 0.8rem 1.4rem;
   border-radius: 12px;
   background: var(--primary);
   color: #ffffff;
@@ -292,7 +281,6 @@ h1 {
   box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .about-grid {
     grid-template-columns: 1fr;

@@ -1,6 +1,6 @@
 <template>
   <div class="app-shell">
-    <!-- Sticky Glassmorphism Topbar -->
+    <!-- របារខាងលើ -->
     <header class="topbar">
       <div class="topbar-inner">
         <RouterLink class="brand" to="/">
@@ -8,15 +8,17 @@
           <span class="brand-text">Study<span class="brand-accent">Flow</span></span>
         </RouterLink>
 
-        <nav class="navigation" aria-label="Main navigation">
-          <RouterLink class="nav-link" to="/">Dashboard</RouterLink>
-          <RouterLink class="nav-link" to="/tasks">My Tasks</RouterLink>
-          <RouterLink class="nav-link" to="/about">About</RouterLink>
+        <nav class="navigation" aria-label="ម៉ឺនុយមេ">
+          <RouterLink class="nav-link" to="/">ផ្ទាំងគ្រប់គ្រង</RouterLink>
+          <RouterLink class="nav-link" to="/tasks">កិច្ចការរបស់ខ្ញុំ</RouterLink>
+          <RouterLink class="nav-link" to="/focus">ផ្តោតអារម្មណ៍</RouterLink>
+          <RouterLink class="nav-link" to="/stats">ស្ថិតិ</RouterLink>
+          <RouterLink class="nav-link" to="/about">អំពីកម្មវិធី</RouterLink>
         </nav>
       </div>
     </header>
 
-    <!-- Main Content with Smooth Page Transition -->
+    <!-- ផ្នែកបង្ហាញទំព័រ -->
     <main class="page-container">
       <RouterView v-slot="{ Component }">
         <Transition name="fade" mode="out-in">
@@ -25,18 +27,17 @@
       </RouterView>
     </main>
 
-    <!-- Minimal Footer -->
+    <!-- បាតទំព័រ -->
     <footer class="footer">
       <div class="footer-inner">
-        <p>Made with ❤️ for students · <strong>StudyFlow</strong></p>
-        <span class="footer-sub">Stay focused, stay consistent.</span>
+        <p>បង្កើតឡើងដោយសម្រាប់សិស្សានុសិស្ស · <strong>StudyFlow</strong></p>
+        <span class="footer-sub">រក្សាការផ្តោតអារម្មណ៍ និងភាពទៀងទាត់ជានិច្ច</span>
       </div>
     </footer>
   </div>
 </template>
 
 <style>
-/* Global Base Reset (អនុវត្តទូទាំង App) */
 *,
 *::before,
 *::after {
@@ -47,7 +48,8 @@ body {
   margin: 0;
   background-color: #f8fafc;
   color: #0f172a;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 </style>
@@ -55,7 +57,6 @@ body {
 <style scoped>
 .app-shell {
   --primary: #6366f1;
-  --primary-light: #eef2ff;
   --text-main: #0f172a;
   --text-muted: #64748b;
   --border-color: #e2e8f0;
@@ -66,12 +67,11 @@ body {
   background: radial-gradient(circle at top right, #f5f3ff 0%, #f8fafc 45%);
 }
 
-/* Topbar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(226, 232, 240, 0.8);
@@ -87,21 +87,14 @@ body {
   gap: 1rem;
 }
 
-/* Brand Logo */
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
   color: var(--text-main);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.25rem;
-  letter-spacing: -0.03em;
-  transition: opacity 0.2s ease;
-}
-
-.brand:hover {
-  opacity: 0.9;
 }
 
 .brand-mark {
@@ -111,7 +104,7 @@ body {
   background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
   color: #ffffff;
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 700;
   display: grid;
   place-items: center;
   box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
@@ -123,7 +116,6 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Navigation Pills */
 .navigation {
   display: flex;
   align-items: center;
@@ -147,20 +139,17 @@ body {
   color: var(--text-main);
 }
 
-/* Vue Router Active State */
 .nav-link.router-link-exact-active {
   background: #ffffff;
   color: var(--primary);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 
-/* Main Content Area */
 .page-container {
   flex: 1;
   width: 100%;
 }
 
-/* Page Transition Effect */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.18s ease, transform 0.18s ease;
@@ -176,7 +165,6 @@ body {
   transform: translateY(-6px);
 }
 
-/* Footer */
 .footer {
   margin-top: 3rem;
   border-top: 1px solid var(--border-color);
@@ -205,11 +193,10 @@ body {
 }
 
 .footer-sub {
-  font-size: 0.8rem;
-  opacity: 0.8;
+  font-size: 0.82rem;
+  opacity: 0.85;
 }
 
-/* Responsive */
 @media (max-width: 600px) {
   .topbar-inner {
     flex-direction: column;
