@@ -1,0 +1,10 @@
+/* src/assets/style.css */
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+}
