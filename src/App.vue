@@ -10,7 +10,9 @@
 
         <nav class="navigation" aria-label="ម៉ឺនុយមេ">
           <RouterLink class="nav-link" to="/">ផ្ទាំងគ្រប់គ្រង</RouterLink>
-          <RouterLink class="nav-link" to="/tasks">កិច្ចការរបស់ខ្ញុំ</RouterLink>
+          <RouterLink class="nav-link" to="/tasks">កិច្ចការ</RouterLink>
+          <RouterLink class="nav-link" to="/schedule">កាលវិភាគ</RouterLink>
+          <RouterLink class="nav-link" to="/notes">កំណត់ត្រា</RouterLink>
           <RouterLink class="nav-link" to="/focus">ផ្តោតអារម្មណ៍</RouterLink>
           <RouterLink class="nav-link" to="/stats">ស្ថិតិ</RouterLink>
           <RouterLink class="nav-link" to="/about">អំពីកម្មវិធី</RouterLink>
